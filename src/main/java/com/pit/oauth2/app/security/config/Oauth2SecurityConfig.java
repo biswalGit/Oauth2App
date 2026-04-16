@@ -25,19 +25,19 @@ public class Oauth2SecurityConfig {
                 .build();
     }
 
-    /*private ClientRegistration facebookClientRegistration() {
+    private ClientRegistration facebookClientRegistration() {
         return CommonOAuth2Provider
                 .FACEBOOK.getBuilder("facebook")
-                .clientId("")
-                .clientSecret("")
+                .clientId("1715469899621565")
+                .clientSecret("b79108ae0da5fd45775c9a60ebd1e28b")
                 .build();
-    }*/
+    }
 
     @Bean
     public ClientRegistrationRepository clientRegistrationRepository() {
         ClientRegistration github = gitHubClientRegistration();
-        //ClientRegistration facebook = facebookClientRegistration();
-        return new InMemoryClientRegistrationRepository(github);
+        ClientRegistration facebook = facebookClientRegistration();
+        return new InMemoryClientRegistrationRepository(github,facebook);
     }
 
     @Bean
