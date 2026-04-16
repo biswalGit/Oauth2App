@@ -17,7 +17,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class Oauth2SecurityConfig {
 
 
-    private ClientRegistration gitHubClientRegistration() {
+   /* private ClientRegistration gitHubClientRegistration() {
         return CommonOAuth2Provider
                 .GITHUB.getBuilder("github")
                 .clientId("Ov23liGtI0LwRZmVGl4O")
@@ -39,7 +39,7 @@ public class Oauth2SecurityConfig {
         ClientRegistration facebook = facebookClientRegistration();
         return new InMemoryClientRegistrationRepository(github,facebook);
     }
-
+*/
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http.csrf(AbstractHttpConfigurer::disable)
